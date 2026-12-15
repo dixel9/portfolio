@@ -60,7 +60,7 @@ p { text-wrap: pretty; }
 .projeto h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); }
 .projeto p { margin-block-start: 12px; }
 .projeto .pilha { color: var(--texto-2); font-weight: 600; font-size: .9375rem; }
-.projeto .botao { margin-block-start: 20px; }
+.projeto .botoes { margin-block-start: 20px; }
 
 /* seções das páginas */
 section.bloco { margin-block-start: var(--espaco); scroll-margin-top: 24px; }
