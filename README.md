@@ -6,7 +6,7 @@ Site com dois projetos de dados feitos para a Vereda, um banco **fictício**: um
 
 ## Abrir
 
-Dê dois cliques em `index.html`.
+No ar em https://dixel9.github.io/portfolio/. No computador, dê dois cliques em `index.html`.
 
 ## Arquivos
 

@@ -26,7 +26,10 @@
   <a class="volta" href="index.html">Início</a>
   <h1>Internet banking</h1>
   <p>Entrar com a digital, ver o extrato e transferir. Um projeto de estudos sobre segurança de acesso e movimentação de dinheiro, com regras dentro do banco de dados.</p>
-  <div class="botoes so-tela"><a class="botao" href="#diagramas">Ver os diagramas</a></div>
+  <div class="botoes">
+    <a class="botao" href="https://dixel9.github.io/vereda-banking/">Abrir a demonstração</a>
+    <a class="botao linha" href="https://github.com/dixel9/vereda-banking">Ver o código</a>
+  </div>
   <img src="imagens/banking_inicio.webp" width="2880" height="1800" alt="Tela inicial do internet banking no computador, com saldo, lançamentos e gastos por categoria" class="tela">
   <dl class="numeros">
     <div><dt>tabelas em 3 schemas</dt><dd>11</dd></div>
@@ -34,10 +37,10 @@
     <div><dt>testes do banco</dt><dd>49 de 49</dd></div>
     <div><dt>testes da API</dt><dd>27 de 27</dd></div>
   </dl>
-  <p class="aviso">Roda só no meu computador, por isso aparece aqui em imagens.</p>
+  <p class="aviso">A demonstração usa as telas reais com uma API simulada no navegador. O app completo, com biometria e SQL Server, roda só no meu computador.</p>
 </div>
 
-<section class="bloco" id="diagramas">
+<section class="bloco">
   <div class="cabeca">
     <h2>O problema</h2>
     <div><p>Dois riscos guiam o projeto: alguém entrar na conta de outra pessoa e o saldo mudar por um caminho errado. Cada regra existe para fechar um deles.</p></div>
@@ -119,7 +122,7 @@
 <section class="bloco">
   <div class="cabeca">
     <h2>Limites</h2>
-    <div><p>A conferência da senha e da assinatura fica na API, e o banco confia nela. Um administrador do SQL Server pode alterar dados por fora das regras. O app não foi publicado.</p></div>
+    <div><p>A conferência da senha e da assinatura fica na API, e o banco confia nela. Um administrador do SQL Server pode alterar dados por fora das regras. O app completo não foi publicado, e a demonstração não tem servidor nem banco.</p></div>
   </div>
 </section>
 

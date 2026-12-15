@@ -141,7 +141,7 @@ dialog button { position: fixed; inset-block-start: 12px; inset-inline-end: 16px
   :root { --margem: 0px; --espaco: 44px; }
   html { print-color-adjust: exact; -webkit-print-color-adjust: exact; font-size: 14px; }
   body { background: #fff; }
-  .topo, .rodape, .proximo, .volta, .figura figcaption, dialog, .pular, .so-tela { display: none; }
+  .topo, .rodape, .proximo, .volta, .figura figcaption, dialog, .pular { display: none; }
   main + main { break-before: page; }
   .abertura .area { padding: 48px 40px; min-block-size: 690px; }
   .autor a { color: var(--areia); }
