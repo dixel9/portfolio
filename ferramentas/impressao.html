@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Diogo Nonato: portfólio de projetos de dados</title>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<script type="module">
+// Junta as três páginas em uma só, para virar PDF.
+const paginas = ['index', 'dw-crm', 'internet-banking'];
+for (const nome of paginas) {
+  const texto = await (await fetch(`../${nome}.html`)).text();
+  const main = new DOMParser().parseFromString(texto, 'text/html').querySelector('main');
+  main.id = nome;
+  for (const img of main.querySelectorAll('img')) {
+    img.removeAttribute('loading');
+    img.setAttribute('src', `../${img.getAttribute('src')}`);
+  }
+  document.body.append(document.adoptNode(main));
+}
+// O topo e o rodapé não vão para o PDF, então o nome e o GitHub entram na capa.
+document.querySelector('.abertura h1').insertAdjacentHTML('beforebegin', '<p class="autor"><strong>Diogo Nonato</strong><br><a href="https://github.com/dixel9">github.com/dixel9</a></p>');
+// No PDF, os links entre páginas levam ao trecho do próprio arquivo, e as imagens não são links.
+for (const link of document.querySelectorAll('a')) {
+  const destino = paginas.find((p) => link.getAttribute('href') === `${p}.html`);
+  if (destino) link.href = `#${destino}`;
+  if (link.closest('.figura')) link.removeAttribute('href');
+}
+await Promise.all([...document.images].map((i) => i.decode()));
+// O navegador guarda WebP sem compressão no PDF. Em JPEG, o arquivo fica bem menor.
+for (const img of document.images) {
+  const tela = document.createElement('canvas');
+  tela.width = img.naturalWidth;
+  tela.height = img.naturalHeight;
+  tela.getContext('2d').drawImage(img, 0, 0);
+  img.src = tela.toDataURL('image/jpeg', 0.88);
+}
+await Promise.all([...document.images].map((i) => i.decode()));
+await document.fonts.ready;
+document.documentElement.dataset.pronto = 'sim'; // gerar_pdf.mjs espera por isto
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internet banking | Diogo Nonato</title>
+<meta name="description" content="Internet banking de um banco fictício, com entrada por biometria e regras de dinheiro dentro do SQL Server.">
+<link rel="icon" href="imagens/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="area topo">
+  <a class="nome" href="index.html">Diogo Nonato</a>
+  <button class="abre-menu" type="button" popovertarget="menu">Menu</button>
+  <nav class="menu" id="menu" popover aria-label="Principal">
+    <a href="dw-crm.html">DW de CRM</a>
+    <a href="internet-banking.html" aria-current="page">Internet banking</a>
+    <a href="https://github.com/dixel9">GitHub</a>
+  </nav>
+</header>
+
+<main id="conteudo">
+<div class="area">
+<div class="capa">
+  <a class="volta" href="index.html">Início</a>
+  <h1>Internet banking</h1>
+  <p>Entrar com a digital, ver o extrato e transferir. Um projeto de estudos sobre segurança de acesso e movimentação de dinheiro, com regras dentro do banco de dados.</p>
+  <div class="botoes so-tela"><a class="botao" href="#diagramas">Ver os diagramas</a></div>
+  <img src="imagens/banking_inicio.webp" width="2880" height="1800" alt="Tela inicial do internet banking no computador, com saldo, lançamentos e gastos por categoria" class="tela">
+  <dl class="numeros">
+    <div><dt>tabelas em 3 schemas</dt><dd>11</dd></div>
+    <div><dt>procedures que a API pode chamar</dt><dd>28</dd></div>
+    <div><dt>testes do banco</dt><dd>49 de 49</dd></div>
+    <div><dt>testes da API</dt><dd>27 de 27</dd></div>
+  </dl>
+  <p class="aviso">Roda só no meu computador, por isso aparece aqui em imagens.</p>
+</div>
+
+<section class="bloco" id="diagramas">
+  <div class="cabeca">
+    <h2>O problema</h2>
+    <div><p>Dois riscos guiam o projeto: alguém entrar na conta de outra pessoa e o saldo mudar por um caminho errado. Cada regra existe para fechar um deles.</p></div>
+  </div>
+  <figure class="figura">
+    <a href="imagens/banking_visao.webp"><img src="imagens/banking_visao.webp" width="3000" height="2040" alt="Diagrama da visão geral: telas, API e SQL Server no mesmo computador, e o captcha da Cloudflare fora" loading="lazy"></a>
+    <figcaption>Clique ou toque para ampliar.</figcaption>
+  </figure>
+</section>
+
+
+<section class="bloco">
+  <div class="cabeca">
+    <h2>As telas</h2>
+    <div><p>É um único app, que se adapta ao celular, ao tablet e ao computador.</p></div>
+  </div>
+  <div class="galeria tres">
+    <img src="imagens/banking_entrada.webp" width="780" height="1688" alt="Entrada no celular, com o botão de biometria" class="tela estreita" loading="lazy">
+    <img src="imagens/banking_extrato.webp" width="1536" height="2000" alt="Extrato no tablet, com filtros e saldo do dia" class="tela" loading="lazy">
+    <img src="imagens/banking_transferir.webp" width="780" height="1688" alt="Transferência no celular, com o nome de quem recebe" class="tela estreita" loading="lazy">
+  </div>
+</section>
+
+
+<section class="bloco">
+  <div class="cabeca">
+    <h2>As decisões</h2>
+    <div><p>A segurança não depende de uma barreira só.</p></div>
+  </div>
+  <div class="decisao">
+    <div class="cabeca"><h3>A biometria fica no aparelho</h3><div><p>O celular ou o computador assina um número aleatório, que vale uma vez. O servidor confere com a chave pública e nunca recebe a digital.</p></div></div>
+  <figure class="figura">
+    <a href="imagens/banking_biometria.webp"><img src="imagens/banking_biometria.webp" width="3000" height="2040" alt="Diagrama da entrada com biometria, passo a passo, entre pessoa, telas, API e SQL Server" loading="lazy"></a>
+    <figcaption>Clique ou toque para ampliar.</figcaption>
+  </figure>
+  </div>
+  <div class="decisao">
+    <div class="cabeca"><h3>Transferir em duas etapas</h3><div><p>A primeira mostra o nome de quem recebe e não move dinheiro. A segunda pede uma nova confirmação, trava as duas contas e lança a saída e a entrada juntas.</p></div></div>
+  <figure class="figura">
+    <a href="imagens/banking_transferencia.webp"><img src="imagens/banking_transferencia.webp" width="3000" height="2040" alt="Diagrama da transferência, passo a passo: iniciar, confirmar com biometria e receber o comprovante" loading="lazy"></a>
+    <figcaption>Clique ou toque para ampliar.</figcaption>
+  </figure>
+  </div>
+  <div class="decisao">
+    <div class="cabeca"><h3>A API não toca nas tabelas</h3><div><p>Ela só executa procedures. Uma única rotina muda saldo, e sempre grava o lançamento junto.</p></div></div>
+  <figure class="figura">
+    <a href="imagens/banking_permissoes.webp"><img src="imagens/banking_permissoes.webp" width="3000" height="2040" alt="Diagrama das permissões: a API executa as procedures e não acessa tabelas nem rotinas internas" loading="lazy"></a>
+    <figcaption>Clique ou toque para ampliar.</figcaption>
+  </figure>
+  </div>
+</section>
+
+
+<section class="bloco">
+  <div class="cabeca">
+    <h2>O modelo de dados</h2>
+    <div><p>As tabelas se dividem por assunto: acesso, banco e auditoria.</p></div>
+  </div>
+  <figure class="figura">
+    <a href="imagens/banking_tabelas.webp"><img src="imagens/banking_tabelas.webp" width="4590" height="1530" alt="Diagrama das 11 tabelas, com chaves e ligações" loading="lazy"></a>
+    <figcaption>Clique ou toque para ampliar.</figcaption>
+  </figure>
+</section>
+
+
+<section class="bloco">
+  <div class="cabeca">
+    <h2>Como conferi</h2>
+    <div><p>Os testes tentam quebrar as regras, além de seguir o caminho certo.</p></div>
+  </div>
+  <dl class="lista">
+    <div><dt>Banco</dt><dd>49 de 49 testes</dd></div>
+    <div><dt>API</dt><dd>27 de 27 testes</dd></div>
+    <div><dt>Telas</dt><dd>Conferidas no navegador, com biometria simulada. Não têm teste automático.</dd></div>
+  </dl>
+</section>
+
+
+<section class="bloco">
+  <div class="cabeca">
+    <h2>Limites</h2>
+    <div><p>A conferência da senha e da assinatura fica na API, e o banco confia nela. Um administrador do SQL Server pode alterar dados por fora das regras. O app não foi publicado.</p></div>
+  </div>
+</section>
+
+
+<section class="bloco">
+  <div class="cabeca">
+    <h2>O que aprendi</h2>
+    <div><p>Permissão no banco protege mesmo quando a aplicação erra. Repetir um pedido precisa dar o mesmo resultado, e não uma segunda cobrança.</p></div>
+  </div>
+</section>
+
+</div>
+
+<aside class="proximo"><a class="area" href="dw-crm.html">Próximo projeto<strong>DW de CRM</strong>Da origem ao painel</a></aside>
+</main>
+
+<footer class="rodape">
+  <div class="area">
+    <p><strong>Diogo Nonato</strong>Vereda é um banco fictício. Todos os dados são inventados.</p>
+    <a href="https://github.com/dixel9">GitHub</a>
+  </div>
+</footer>
+<script src="ampliar.js" defer></script>
+</body>
+</html>

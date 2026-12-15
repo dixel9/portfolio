@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DW de CRM | Diogo Nonato</title>
+<meta name="description" content="Data warehouse em SQL Server para campanhas de um banco fictício: limpeza, modelo estrela, histórico de clientes e carga incremental.">
+<link rel="icon" href="imagens/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="area topo">
+  <a class="nome" href="index.html">Diogo Nonato</a>
+  <button class="abre-menu" type="button" popovertarget="menu">Menu</button>
+  <nav class="menu" id="menu" popover aria-label="Principal">
+    <a href="dw-crm.html" aria-current="page">DW de CRM</a>
+    <a href="internet-banking.html">Internet banking</a>
+    <a href="https://github.com/dixel9">GitHub</a>
+  </nav>
+</header>
+
+<main id="conteudo">
+<div class="area">
+<div class="capa">
+  <a class="volta" href="index.html">Início</a>
+  <h1>DW de CRM</h1>
+  <p>Um data warehouse pequeno e completo: recebe os dados de campanhas de um banco fictício, corrige, guarda o histórico e mostra o resultado em um painel.</p>
+  <div class="botoes">
+    <a class="botao" href="https://dixel9.github.io/dashboard_vereda/app/painel/">Abrir o painel</a>
+    <a class="botao linha" href="https://github.com/dixel9/dashboard_vereda">Ver o código</a>
+  </div>
+  <img src="imagens/painel.webp" width="2880" height="1672" alt="Painel de campanhas com o título: o WhatsApp gera 64% das propostas com 27% dos envios" class="tela">
+  <dl class="numeros">
+    <div><dt>mensagens enviadas</dt><dd>372.612</dd></div>
+    <div><dt>propostas</dt><dd>2.392</dd></div>
+    <div><dt>clientes, depois de unir cadastros</dt><dd>20.050</dd></div>
+    <div><dt>campanhas</dt><dd>70</dd></div>
+  </dl>
+</div>
+
+<section class="bloco">
+  <div class="cabeca">
+    <h2>O problema</h2>
+    <div><p>O CRM envia ofertas por e-mail, push e WhatsApp. Para saber o que funciona, é preciso confiar nos dados. A origem simulada traz problemas de propósito.</p></div>
+  </div>
+  <dl class="lista">
+    <div><dt>Clientes repetidos</dt><dd>20.423 cadastros eram 20.050 pessoas. O tratamento uniu 373.</dd></div>
+    <div><dt>Propostas em dobro</dt><dd>23 propostas chegaram repetidas e contam uma vez só.</dd></div>
+    <div><dt>Clientes que mudam</dt><dd>Na carga do dia seguinte, 256 clientes tinham outra renda, segmento ou cidade.</dd></div>
+  </dl>
+</section>
+
+
+<section class="bloco">
+  <div class="cabeca">
+    <h2>O caminho dos dados</h2>
+    <div><p>Cada etapa tem uma função. A staging guarda o que chegou, o tratamento converte e valida, e o modelo estrela responde às perguntas. Registro reprovado vai para uma tabela própria, com o motivo.</p></div>
+  </div>
+  <figure class="figura">
+    <a href="imagens/dw_fluxo.webp"><img src="imagens/dw_fluxo.webp" width="3000" height="2040" alt="Diagrama do fluxo: origem em JSON, staging, tratamento, modelo estrela, visões e painel web" loading="lazy"></a>
+    <figcaption>Clique ou toque para ampliar.</figcaption>
+  </figure>
+</section>
+
+
+<section class="bloco">
+  <div class="cabeca">
+    <h2>As decisões</h2>
+    <div><p>Três escolhas definem o projeto.</p></div>
+  </div>
+  <div class="decisao">
+    <div class="cabeca"><h3>Uma linha por mensagem</h3><div><p>O fato guarda cada envio com indicadores de 0 ou 1, que se somam. As taxas são calculadas na consulta, e assim valem para qualquer recorte.</p></div></div>
+  <figure class="figura">
+    <a href="imagens/dw_estrela.webp"><img src="imagens/dw_estrela.webp" width="3000" height="2040" alt="Diagrama do modelo estrela: fato_envio no centro, ligado a cliente, campanha, produto, canal e data" loading="lazy"></a>
+    <figcaption>Clique ou toque para ampliar.</figcaption>
+  </figure>
+  </div>
+  <div class="decisao">
+    <div class="cabeca"><h3>O passado não muda</h3><div><p>Quando a renda, o segmento, a cidade ou a UF muda, o cliente ganha uma nova versão. O envio antigo continua ligado à versão daquela data.</p></div></div>
+  <figure class="figura">
+    <a href="imagens/dw_historico.webp"><img src="imagens/dw_historico.webp" width="3000" height="2040" alt="Diagrama do histórico: o envio antigo aponta para a versão 1 do cliente e o novo, para a versão 2" loading="lazy"></a>
+    <figcaption>Clique ou toque para ampliar.</figcaption>
+  </figure>
+  </div>
+  <div class="decisao">
+    <div class="cabeca"><h3>Só o que mudou</h3><div><p>A marca d’água guarda até onde a última carga chegou. No dia seguinte, a carga leu 8.275 envios, e não os 372 mil. Se algo falha, a marca não avança.</p></div></div>
+  <figure class="figura">
+    <a href="imagens/dw_incremental.webp"><img src="imagens/dw_incremental.webp" width="3000" height="2040" alt="Diagrama da carga incremental: a extração lê a marca d’água, busca o que mudou e a marca avança no fim" loading="lazy"></a>
+    <figcaption>Clique ou toque para ampliar.</figcaption>
+  </figure>
+  </div>
+</section>
+
+
+<section class="bloco">
+  <div class="cabeca">
+    <h2>O painel</h2>
+    <div><p>As frases dos títulos são calculadas e mudam com os filtros. Funciona no celular e no tema escuro, e recebe só totais, nunca dados de um cliente.</p></div>
+  </div>
+  <div class="galeria duas">
+    <img src="imagens/painel_filtro.webp" width="2240" height="1600" alt="Painel com o menu de período aberto" class="tela" loading="lazy">
+    <img src="imagens/painel_celular.webp" width="780" height="1688" alt="Painel no celular, com o tema escuro" class="tela estreita" loading="lazy">
+  </div>
+</section>
+
+
+<section class="bloco">
+  <div class="cabeca">
+    <h2>Como conferi</h2>
+    <div><p>Recriei o banco do zero em um ambiente separado e rodei a carga completa e a incremental.</p></div>
+  </div>
+  <dl class="lista">
+    <div><dt>Validações</dt><dd>0 erros depois das duas cargas</dd></div>
+    <div><dt>Totais</dt><dd>Iguais aos do banco original</dd></div>
+    <div><dt>Tempo</dt><dd>1 min 40 s para recriar tudo</dd></div>
+    <div><dt>Documentação</dt><dd>206 colunas comparadas com o banco por script</dd></div>
+  </dl>
+</section>
+
+
+<section class="bloco">
+  <div class="cabeca">
+    <h2>Limites</h2>
+    <div><p>A API é um arquivo estático e não filtra por data, então a carga incremental usa a origem local. Um registro apagado na origem não é apagado no DW. As taxas das campanhas são suposições para estudo.</p></div>
+  </div>
+</section>
+
+
+<section class="bloco">
+  <div class="cabeca">
+    <h2>O que aprendi</h2>
+    <div><p>Definir o que é uma linha do fato vem antes de qualquer tabela. Conferir totais contra a origem em cada etapa mostra o erro perto de onde ele nasce.</p></div>
+  </div>
+</section>
+
+</div>
+
+<aside class="proximo"><a class="area" href="internet-banking.html">Próximo projeto<strong>Internet banking</strong>Entrar e transferir com segurança</a></aside>
+</main>
+
+<footer class="rodape">
+  <div class="area">
+    <p><strong>Diogo Nonato</strong>Vereda é um banco fictício. Todos os dados são inventados.</p>
+    <a href="https://github.com/dixel9">GitHub</a>
+  </div>
+</footer>
+<script src="ampliar.js" defer></script>
+</body>
+</html>
